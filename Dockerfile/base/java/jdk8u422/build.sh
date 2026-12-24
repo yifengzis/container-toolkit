@@ -1,0 +1,15 @@
+#!/bin/bash
+set -e
+
+image_name=os/java
+image_tag="jdk8u422"
+
+echo -e "\033[1;32m>>> 开始构建镜像 ${image_name}:${image_tag}\033[0m"
+docker buildx build \
+    --no-cache --pull \
+    --platform linux/amd64,linux/arm64 \
+    -t ${image_name}:${image_tag} \
+    --push \
+    .
+
+docker buildx imagetools inspect ${image_name}:${image_tag}
