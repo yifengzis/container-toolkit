@@ -1,4 +1,4 @@
-FROM docker.io/library/debian:13-slim
+FROM docker.io/library/debian:13
 
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 ENV SHELL=/bin/bash TZ=Asia/Shanghai LANG=en_US.UTF-8 LANGUAGE=en_US:en
@@ -50,9 +50,9 @@ apt update
 DEBIAN_FRONTEND=noninteractive apt install -y \
     --no-install-recommends --no-install-suggests \
     bash-completion procps fontconfig locales iputils-ping curl wget p11-kit tzdata dumb-init unzip gnupg less gettext-base iproute2 jq tree \
-    dbus systemd-sysv
+    dbus systemd-sysv sudo man-db
 
-apt clean all && rm -rf /var/lib/apt/lists/* /var/cache/apt/*
+apt clean && rm -rf /var/lib/apt/lists/* /var/cache/apt/*
 
 cat > /etc/locale.gen << EOF
 en_US.UTF-8 UTF-8
