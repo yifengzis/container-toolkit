@@ -1,4 +1,4 @@
-FROM mirrors.nju.edu.cn/library/debian:13-slim
+FROM docker.io/library/debian:13-slim
 
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 ENV SHELL=/bin/bash TZ=Asia/Shanghai LANG=en_US.UTF-8 LANGUAGE=en_US:en
@@ -49,7 +49,7 @@ apt -o Acquire::https::Verify-Peer=false install -y apt-transport-https ca-certi
 apt update
 DEBIAN_FRONTEND=noninteractive apt install -y \
     --no-install-recommends --no-install-suggests \
-    bash-completion procps fontconfig locales iputils-ping curl wget p11-kit tzdata dumb-init unzip gnupg less gettext-base iproute2 jq
+    bash-completion procps fontconfig locales iputils-ping curl wget p11-kit tzdata dumb-init unzip gnupg less gettext-base iproute2 jq tree
 
 apt clean all && rm -rf /var/lib/apt/lists/* /var/cache/apt/*
 
@@ -60,4 +60,3 @@ EOF
 locale-gen
 
 EOT
-
